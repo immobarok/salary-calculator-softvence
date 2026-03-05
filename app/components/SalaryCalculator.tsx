@@ -19,6 +19,7 @@ import {
   CheckCircle,
   Palmtree,
 } from "lucide-react";
+import Image from "next/image";
 
 const DAYS_OF_WEEK = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
@@ -286,7 +287,7 @@ export default function SalaryCalculator() {
   const selectedMonth = MONTHS.find((m) => m.value === form.month)?.label || "";
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-indigo-50 via-purple-50 to-pink-50 p-4 md:p-8">
+    <div className="min-h-screen bg-linear-to-br from-green-50 via-green-50 to-green-50 p-4 md:p-8">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -30 }}
@@ -294,10 +295,17 @@ export default function SalaryCalculator() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="text-center mb-8"
       >
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-linear-to-br from-indigo-500 to-purple-600 rounded-2xl shadow-lg mb-4">
-          <Calculator className="w-8 h-8 text-white" />
+        <div className="flex justify-center mb-0">
+          <Image 
+            src="/softvence.png" 
+            alt="Softvence Logo" 
+            width={200}
+            height={60}
+            priority
+            className="h-auto w-auto object-contain" 
+          />
         </div>
-        <h1 className="text-3xl md:text-4xl font-bold bg-linear-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+        <h1 className="text-xl font-bold bg-linear-to-r from-green-600 to-green-600 bg-clip-text text-transparent">
           Salary Calculator
         </h1>
         <p className="text-gray-500 mt-2 text-sm md:text-base">
@@ -314,12 +322,12 @@ export default function SalaryCalculator() {
           className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden"
         >
           {/* Form Header */}
-          <div className="bg-linear-to-r from-indigo-500 to-purple-600 p-6">
+          <div className="bg-linear-to-r from-green-500 to-green-600 p-6">
             <h2 className="text-white font-bold text-xl flex items-center gap-2">
               <Briefcase className="w-5 h-5" />
               Employee Information
             </h2>
-            <p className="text-indigo-100 text-sm mt-1">Fill in the details to calculate salary</p>
+            <p className="text-green-100 text-sm mt-1">Fill in the details to calculate salary</p>
           </div>
 
           <div className="p-6 space-y-5">
@@ -333,7 +341,7 @@ export default function SalaryCalculator() {
                 placeholder="Enter employee name"
                 value={form.employeeName}
                 onChange={(e) => handleChange("employeeName", e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-indigo-400 focus:outline-none transition-all text-gray-700 font-medium bg-gray-50 focus:bg-white"
+                className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-green-400 focus:outline-none transition-all text-gray-700 font-medium bg-gray-50 focus:bg-white"
               />
             </div>
 
@@ -349,11 +357,11 @@ export default function SalaryCalculator() {
                   placeholder="e.g. 20500"
                   value={form.salary}
                   onChange={(e) => handleChange("salary", e.target.value)}
-                  className="w-full pl-9 pr-4 py-3 rounded-xl border-2 border-gray-100 focus:border-indigo-400 focus:outline-none transition-all text-gray-700 font-medium bg-gray-50 focus:bg-white"
+                  className="w-full pl-9 pr-4 py-3 rounded-xl border-2 border-gray-100 focus:border-green-400 focus:outline-none transition-all text-gray-700 font-medium bg-gray-50 focus:bg-white"
                 />
               </div>
               {form.salary && (
-                <p className="text-xs text-indigo-500 mt-1 pl-1">
+                <p className="text-xs text-green-500 mt-1 pl-1">
                   Basic: ৳{(parseFloat(form.salary) / 2).toLocaleString()} | Per Day: ৳
                   {(parseFloat(form.salary) / getDaysInMonth(parseInt(form.month), parseInt(form.year))).toFixed(2)}
                 </p>
@@ -370,7 +378,7 @@ export default function SalaryCalculator() {
                   <select
                     value={form.month}
                     onChange={(e) => handleChange("month", e.target.value)}
-                    className="w-full appearance-none px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-indigo-400 focus:outline-none transition-all text-gray-700 font-medium bg-gray-50 focus:bg-white pr-10"
+                    className="w-full appearance-none px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-green-400 focus:outline-none transition-all text-gray-700 font-medium bg-gray-50 focus:bg-white pr-10"
                   >
                     {MONTHS.map((m) => (
                       <option key={m.value} value={m.value}>
@@ -389,7 +397,7 @@ export default function SalaryCalculator() {
                   type="number"
                   value={form.year}
                   onChange={(e) => handleChange("year", e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-indigo-400 focus:outline-none transition-all text-gray-700 font-medium bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-green-400 focus:outline-none transition-all text-gray-700 font-medium bg-gray-50 focus:bg-white"
                 />
               </div>
             </div>
@@ -404,7 +412,7 @@ export default function SalaryCalculator() {
                   onClick={() => handleChange("shiftType", "night")}
                   className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 font-semibold transition-all ${
                     form.shiftType === "night"
-                      ? "border-indigo-500 bg-indigo-50 text-indigo-700"
+                      ? "border-green-500 bg-green-50 text-green-700"
                       : "border-gray-100 bg-gray-50 text-gray-500 hover:border-gray-200"
                   }`}
                 >
@@ -427,7 +435,7 @@ export default function SalaryCalculator() {
                   <motion.p
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-xs text-indigo-500 mt-2 pl-1"
+                    className="text-xs text-green-500 mt-2 pl-1"
                   >
                     Night shift: +20% of basic/day allowance (office + holidays)
                   </motion.p>
@@ -486,7 +494,7 @@ export default function SalaryCalculator() {
                     onClick={() => toggleOffDay(day)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border-2 transition-all ${
                       form.offDays.includes(day)
-                        ? "border-purple-500 bg-purple-50 text-purple-700"
+                        ? "border-green-500 bg-green-50 text-green-700"
                         : "border-gray-200 bg-gray-50 text-gray-500 hover:border-gray-300"
                     }`}
                   >
@@ -579,7 +587,7 @@ export default function SalaryCalculator() {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={handleCalculate}
-                className="flex-1 bg-linear-to-r from-indigo-500 to-purple-600 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-indigo-200 transition-all flex items-center justify-center gap-2"
+                className="flex-1 cursor-pointer bg-linear-to-r from-[#00AB0C] to-[#00AB0C] text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-[#00AB0C]/20 transition-all flex items-center justify-center gap-2"
               >
                 <Calculator className="w-5 h-5" />
                 Calculate Salary
